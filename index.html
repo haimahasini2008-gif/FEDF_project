@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Store - Full Prototype</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Tech Store</div>
+        <nav class="top-nav">
+            <button onclick="switchView('shop')" class="nav-btn active" id="nav-shop">Shop</button>
+            <button onclick="switchView('history')" class="nav-btn" id="nav-history">My Orders</button>
+            <button onclick="switchView('admin')" class="nav-btn" id="nav-admin">Admin Panel</button>
+        </nav>
+        <div class="cart-info">Cart: <span id="cart-count">0</span> items</div>
+    </header>
+
+    <main class="container">
+        <div id="view-shop" class="view-section active-view">
+            <div class="shop-layout">
+                <section class="products-section">
+                    <div class="toolbar">
+                        <input type="text" id="search-input" placeholder="Search products..." oninput="filterProducts()">
+                        <select id="category-select" onchange="filterProducts()">
+                            <option value="all">All Categories</option>
+                            <option value="Peripherals">Peripherals</option>
+                            <option value="Audio">Audio</option>
+                            <option value="Storage">Storage</option>
+                        </select>
+                    </div>
+                    <div id="product-grid" class="grid"></div>
+                </section>
+
+                <section class="cart-section">
+                    <h2>Your Cart</h2>
+                    <div id="cart-items"></div>
+                    <div class="cart-total">
+                        <div class="discount-row" id="discount-display" style="display: none; color: #27ae60; margin-bottom: 10px;">
+                            Discount applied!
+                        </div>
+                        <h3>Total: $<span id="total-price">0.00</span></h3>
+                        <button onclick="openCheckoutModal()" class="checkout-btn">Proceed to Checkout</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div id="view-history" class="view-section hidden-view">
+            <h2>Order History</h2>
+            <div id="history-container" class="table-container"></div>
+        </div>
+
+        <div id="view-admin" class="view-section hidden-view">
+            <h2>Admin Dashboard - All Orders</h2>
+            <div id="admin-container" class="table-container"></div>
+        </div>
+    </main>
+
+    <div id="checkout-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Secure Checkout</h2>
+                <span class="close-modal" onclick="closeCheckoutModal()">&times;</span>
+            </div>
+            
+            <div class="checkout-grid">
+                <div class="form-group">
+                    <h3>1. Shipping Address</h3>
+                    <input type="text" id="ship-name" placeholder="Full Name" required>
+                    <input type="email" id="ship-email" placeholder="Email Address" required>
+                    <textarea id="ship-address" placeholder="Full Delivery Address" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <h3>2. Apply Coupon</h3>
+                    <div class="coupon-box">
+                        <input type="text" id="coupon-code" placeholder="Enter code (Try: SAVE10)">
+                        <button onclick="applyCoupon()" class="secondary-btn">Apply</button>
+                    </div>
+
+                    <h3>3. Payment Method</h3>
+                    <select id="payment-method">
+                        <option value="credit">Credit/Debit Card</option>
+                        <option value="paypal">PayPal</option>
+                        <option value="upi">UPI / Net Banking</option>
+                    </select>
+
+                    <button onclick="processFinalCheckout()" class="checkout-btn mt-2">Confirm & Pay $<span id="modal-total">0.00</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="app.js"></script>
+</body>
+</html>
